@@ -15,6 +15,7 @@ async function startServer(): Promise<void> {
   await fastify.register(cors, {
     origin: true,
     methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
   await fastify.register(jwt, {
@@ -43,7 +44,7 @@ async function startServer(): Promise<void> {
 
   await connectDB();
 
-  const port = Number(process.env.PORT || 4000);
+  const port = Number(process.env.PORT) || 4000;
   await fastify.listen({ port, host: '0.0.0.0' });
 }
 
